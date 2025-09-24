@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Sign-In Authentication</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Client ID is loaded dynamically from server config -->
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Google Authentication Demo</h1>
+        </header>
+        
+        <main>
+            <!-- Sign-in section -->
+            <div id="signin-section" class="auth-section">
+                <div class="auth-card">
+                    <h2>Welcome</h2>
+                    <p>Please sign in with your Google account to continue</p>
+                    
+                    <!-- Google Sign-In Button -->
+                    <div id="g_id_onload"
+                         data-client_id=""
+                         data-context="signin"
+                         data-ux_mode="popup"
+                         data-callback="handleCredentialResponse"
+                         data-auto_prompt="false">
+                    </div>
+                    
+                    <div class="g_id_signin"
+                         data-type="standard"
+                         data-shape="rectangular"
+                         data-theme="outline"
+                         data-text="signin_with"
+                         data-size="large"
+                         data-logo_alignment="left">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- User profile section (hidden by default) -->
+            <div id="profile-section" class="auth-section hidden">
+                <div class="auth-card">
+                    <h2>Welcome back!</h2>
+                    <div id="user-info">
+                        <div class="user-avatar">
+                            <img id="user-picture" src="" alt="User Avatar">
+                        </div>
+                        <div class="user-details">
+                            <h3 id="user-name"></h3>
+                            <p id="user-email"></p>
+                        </div>
+                    </div>
+                    <button id="signout-btn" class="btn btn-secondary">Sign Out</button>
+                </div>
+            </div>
+            
+            <!-- Protected content section -->
+            <div id="protected-content" class="content-section hidden">
+                <div class="content-card">
+                    <h3>Protected Content</h3>
+                    <p>This content is only visible to authenticated users.</p>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <h4>Dashboard Access</h4>
+                            <p>View your personalized dashboard</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Profile Management</h4>
+                            <p>Update your profile information</p>
+                        </div>
+                        <div class="feature-item">
+                            <h4>Secure Data</h4>
+                            <p>Access your secure data and settings</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2024 Google Authentication Demo. Built with security best practices.</p>
+        </footer>
+    </div>
+    
+    <!-- Google Identity Services Library -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="auth.js"></script>
+</body>
+</html>
